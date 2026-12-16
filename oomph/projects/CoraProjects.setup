@@ -3,6 +3,81 @@
   <setupTask xsi:type="setup:MacroTask" id="common" macro="CoraCommon.setup#/">
     <description>Apply shared Eclipse settings from common.setup.</description>
   </setupTask>
+  <setupTask xsi:type="setup:MacroTask" id="build" macro="CoraBuild.setup#/">
+    <predecessor href="#import.cora.coraeclipse"/>
+    <predecessor href="#import.cora.coraparent"/>
+    <predecessor href="#import.cora.coraparentdocker"/>
+    <predecessor href="#import.cora.cora.logger"/>
+    <predecessor href="#import.cora.cora.logger.spies"/>
+    <predecessor href="#import.cora.cora.initialize"/>
+    <predecessor href="#import.cora.cora.initialize.spies"/>
+    <predecessor href="#import.cora.cora.password"/>
+    <predecessor href="#import.cora.cora.converter"/>
+    <predecessor href="#import.cora.cora.iiif"/>
+    <predecessor href="#import.cora.cora.xmlutils"/>
+    <predecessor href="#import.cora.cora.xmlconverter"/>
+    <predecessor href="#import.cora.cora.basicdata"/>
+    <predecessor href="#import.cora.cora.messaging"/>
+    <predecessor href="#import.cora.cora.activemq"/>
+    <predecessor href="#import.cora.cora.rabbitmq"/>
+    <predecessor href="#import.cora.cora.data"/>
+    <predecessor href="#import.cora.cora.data.spies"/>
+    <predecessor href="#import.cora.cora.json"/>
+    <predecessor href="#import.cora.corahttphandler"/>
+    <predecessor href="#import.cora.corahttphandler.spies"/>
+    <predecessor href="#import.cora.corauserstorage"/>
+    <predecessor href="#import.cora.cora.userpicker"/>
+    <predecessor href="#import.cora.cora.beefeater"/>
+    <predecessor href="#import.cora.cora.bookkeeper"/>
+    <predecessor href="#import.cora.cora.gatekeeper"/>
+    <predecessor href="#import.cora.cora.gatekeeperserver"/>
+    <predecessor href="#import.cora.cora.spider"/>
+    <predecessor href="#import.cora.cora.spider.spies"/>
+    <predecessor href="#import.cora.cora.metadatastorage"/>
+    <predecessor href="#import.cora.cora.gatekeepertokenprovider"/>
+    <predecessor href="#import.cora.cora.basicstorage"/>
+    <predecessor href="#import.cora.cora.gatekeeperclient"/>
+    <predecessor href="#import.cora.cora.therest"/>
+    <predecessor href="#import.cora.cora.urnnbn"/>
+    <predecessor href="#import.cora.cora.login"/>
+    <predecessor href="#import.cora.cora.metacreator"/>
+    <predecessor href="#import.cora.cora.fedora"/>
+    <predecessor href="#import.cora.cora.jsclient"/>
+    <predecessor href="#import.cora.cora.apihelper"/>
+    <predecessor href="#import.cora.cora.javaclient"/>
+    <predecessor href="#import.cora.cora.change"/>
+    <predecessor href="#import.cora.cora.fitnesse"/>
+    <predecessor href="#import.cora.cora.load.tests"/>
+    <predecessor href="#import.cora.cora.fitnesseintegration"/>
+    <predecessor href="#import.cora.cora.solrsearch"/>
+    <predecessor href="#import.cora.cora.storage"/>
+    <predecessor href="#import.cora.cora.storage.spies"/>
+    <predecessor href="#import.cora.cora.search"/>
+    <predecessor href="#import.cora.cora.searchstorage"/>
+    <predecessor href="#import.cora.cora.sqlstorage"/>
+    <predecessor href="#import.cora.cora.fedoraarchive"/>
+    <predecessor href="#import.cora.cora.sqldatabase"/>
+    <predecessor href="#import.cora.cora.idplogin"/>
+    <predecessor href="#import.cora.cora.metadata"/>
+    <predecessor href="#import.cora.cora.log4j"/>
+    <predecessor href="#import.cora.cora.clientdata"/>
+    <predecessor href="#import.cora.cora.clientdata.spies"/>
+    <predecessor href="#import.cora.cora.basicclientdata"/>
+    <predecessor href="#import.cora.friday.monitoring"/>
+    <predecessor href="#import.cora.cora.utils"/>
+    <predecessor href="#import.cora.cora.jenkins"/>
+    <predecessor href="#import.cora.cora.deployment"/>
+    <predecessor href="#import.cora.cora.datadevelopment"/>
+    <predecessor href="#import.cora.cora.login.war"/>
+    <predecessor href="#import.cora.cora.testutils"/>
+    <predecessor href="#import.cora.cora.testutils.spies"/>
+    <predecessor href="#import.cora.cora.contentanalyzer"/>
+    <predecessor href="#import.cora.cora.tikacontentanalyzer"/>
+    <predecessor href="#import.cora.cora.binaryconverter"/>
+    <predecessor href="#import.cora.cora.idsource"/>
+    <predecessor href="#import.cora.cora.recordlock"/>
+    <predecessor href="#import.cora.coraeclipse.oomph.Servers"/>
+  </setupTask>
   <setupTask xsi:type="setup:CompoundTask" name="Projects">
     <setupTask xsi:type="setup:CompoundTask" name="cora-eclipse">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.coraeclipse" location="${workspace.location}/cora-eclipse" remoteURI="https://github.com/olovm/cora-eclipse" pushURI="">
@@ -19,14 +94,12 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-      <setupTask xsi:type="projects:ProjectsImportTask">
+      <setupTask xsi:type="projects:ProjectsImportTask" id="import.cora.coraeclipse">
         <sourceLocator rootFolder="${git.clone.coraeclipse.location}"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-parent">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.coraparent">
         <sourceLocator rootFolder="${git.clone.coraparent.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -45,9 +118,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-parent-docker">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.coraparentdocker">
         <sourceLocator rootFolder="${git.clone.coraparentdocker.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -66,9 +139,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-logger">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.logger">
         <sourceLocator rootFolder="${git.clone.cora.logger.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -87,9 +160,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-logger-spies">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.logger.spies">
         <sourceLocator rootFolder="${git.clone.cora.logger.spies.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -108,9 +181,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-initialize">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.initialize">
         <sourceLocator rootFolder="${git.clone.cora.initialize.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -129,9 +202,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-initialize-spies">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.initialize.spies">
         <sourceLocator rootFolder="${git.clone.cora.initialize.spies.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -150,9 +223,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-password">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.password">
         <sourceLocator rootFolder="${git.clone.cora.password.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -171,9 +244,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-converter">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.converter">
         <sourceLocator rootFolder="${git.clone.cora.converter.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -192,9 +265,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" id="cora-iiif" name="cora-iiif">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.iiif">
         <sourceLocator rootFolder="${git.clone.cora.iiif.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -213,9 +286,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-xmlutils">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.xmlutils">
         <sourceLocator rootFolder="${git.clone.cora.xmlutils.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -234,9 +307,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-xmlconverter">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.xmlconverter">
         <sourceLocator rootFolder="${git.clone.cora.xmlconverter.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -255,9 +328,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-basicdata">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.basicdata">
         <sourceLocator rootFolder="${git.clone.cora.basicdata.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -276,9 +349,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-messaging">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.messaging">
         <sourceLocator rootFolder="${git.clone.cora.messaging.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -297,9 +370,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-activemq">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.activemq">
         <sourceLocator rootFolder="${git.clone.cora.activemq.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -318,9 +391,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-rabbitmq">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.rabbitmq">
         <sourceLocator rootFolder="${git.clone.cora.rabbitmq.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -339,9 +412,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-data">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.data">
         <sourceLocator rootFolder="${git.clone.cora.data.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -360,9 +433,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-data-spies">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.data.spies">
         <sourceLocator rootFolder="${git.clone.cora.data.spies.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -381,9 +454,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-json">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.json">
         <sourceLocator rootFolder="${git.clone.cora.json.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -402,33 +475,33 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-httphandler">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.corahttphandler" location="${workspace.location}/cora-httphandler" remoteURI="https://github.com/lsu-ub-uu/cora-httphandler"/>
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.corahttphandler">
         <sourceLocator rootFolder="${git.clone.corahttphandler.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-httphandler-spies">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.corahttphandler.spies" location="${workspace.location}/cora-httphandler-spies" remoteURI="https://github.com/lsu-ub-uu/cora-httphandler-spies"/>
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.corahttphandler.spies">
         <sourceLocator rootFolder="${git.clone.corahttphandler.spies.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-apptokenstorage">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.corauserstorage" location="${workspace.location}/cora-userstorage" remoteURI="https://github.com/lsu-ub-uu/cora-userstorage"/>
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.corauserstorage">
         <sourceLocator rootFolder="${git.clone.corauserstorage.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-userpicker">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.userpicker">
         <sourceLocator rootFolder="${git.clone.cora.userpicker.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -447,9 +520,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-beefeater">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.beefeater">
         <sourceLocator rootFolder="${git.clone.cora.beefeater.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -468,9 +541,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-bookkeeper">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.bookkeeper">
         <sourceLocator rootFolder="${git.clone.cora.bookkeeper.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -490,9 +563,9 @@
         <description>${scope.project.label}</description>
       </setupTask>
       <description/>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-gatekeeper">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.gatekeeper">
         <sourceLocator rootFolder="${git.clone.cora.gatekeeper.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -511,9 +584,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-gatekeeperserver">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.gatekeeperserver">
         <sourceLocator rootFolder="${git.clone.cora.gatekeeperserver.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -532,9 +605,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-spider">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.spider">
         <sourceLocator rootFolder="${git.clone.cora.spider.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -554,9 +627,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-spider-spies">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.spider.spies">
         <sourceLocator rootFolder="${git.clone.cora.spider.spies.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -576,19 +649,19 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-metadatastorage">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.metadatastorage" location="${workspace.location}/cora-metadatastorage" remoteURI="https://github.com/lsu-ub-uu/cora-metadatastorage">
         <description/>
       </setupTask>
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.metadatastorage">
         <sourceLocator rootFolder="${git.clone.cora.metadatastorage.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-gatekeepertokenprovider">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.gatekeepertokenprovider">
         <sourceLocator rootFolder="${git.clone.cora.gatekeepertokenprovider.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -607,9 +680,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-basicstorage">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.basicstorage">
         <sourceLocator rootFolder="${git.clone.cora.basicstorage.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -628,9 +701,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-gatekeeperclient">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.gatekeeperclient">
         <sourceLocator rootFolder="${git.clone.cora.gatekeeperclient.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -649,9 +722,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-therest">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.therest">
         <sourceLocator rootFolder="${git.clone.cora.therest.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -670,9 +743,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-urnnbn">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.urnnbn">
         <sourceLocator rootFolder="${git.clone.cora.urnnbn.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -691,9 +764,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-login">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.login">
         <sourceLocator rootFolder="${git.clone.cora.login.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -712,9 +785,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-metacreator">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.metacreator">
         <sourceLocator rootFolder="${git.clone.cora.metacreator.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -733,9 +806,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-fedora">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.fedora">
         <sourceLocator rootFolder="${git.clone.cora.fedora.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -754,9 +827,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-jsclient">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.jsclient">
         <sourceLocator rootFolder="${git.clone.cora.jsclient.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -775,9 +848,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-api-helper">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.apihelper">
         <sourceLocator rootFolder="${git.clone.cora.apihelper.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -796,9 +869,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-javaclient">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.javaclient">
         <sourceLocator rootFolder="${git.clone.cora.javaclient.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -817,9 +890,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-change">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.change">
         <sourceLocator rootFolder="${git.clone.cora.change.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -838,9 +911,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-fitnesse">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.fitnesse">
         <sourceLocator rootFolder="${git.clone.cora.fitnesse.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -859,9 +932,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-load-tests">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.load.tests">
         <sourceLocator rootFolder="${git.clone.cora.load.tests.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -880,9 +953,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-fitnesseintegration">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.fitnesseintegration">
         <sourceLocator rootFolder="${git.clone.cora.fitnesseintegration.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -901,9 +974,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-solrsearch">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.solrsearch">
         <sourceLocator rootFolder="${git.clone.cora.solrsearch.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -922,49 +995,49 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-storage">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.storage" location="${workspace.location}/cora-storage" remoteURI="https://github.com/lsu-ub-uu/cora-storage">
         <description/>
       </setupTask>
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.storage">
         <sourceLocator rootFolder="${git.clone.cora.storage.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-storage-spies">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.storage.spies" location="${workspace.location}/cora-storage-spies" remoteURI="https://github.com/lsu-ub-uu/cora-storage-spies">
         <description/>
       </setupTask>
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.storage.spies">
         <sourceLocator rootFolder="${git.clone.cora.storage.spies.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-search">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.search" location="${workspace.location}/cora-search" remoteURI="https://github.com/lsu-ub-uu/cora-search">
         <description/>
       </setupTask>
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.search">
         <sourceLocator rootFolder="${git.clone.cora.search.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-searchstorage">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.searchstorage" location="${workspace.location}/cora-searchstorage" remoteURI="https://github.com/lsu-ub-uu/cora-searchstorage">
         <description/>
       </setupTask>
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.searchstorage">
         <sourceLocator rootFolder="${git.clone.cora.searchstorage.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-sqlstorage">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.sqlstorage">
         <sourceLocator rootFolder="${git.clone.cora.sqlstorage.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -983,9 +1056,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-fedoraarchive">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.fedoraarchive">
         <sourceLocator rootFolder="${git.clone.cora.fedoraarchive.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1004,9 +1077,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-sqldatabase">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.sqldatabase">
         <sourceLocator rootFolder="${git.clone.cora.sqldatabase.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1025,9 +1098,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-idplogin">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.idplogin">
         <sourceLocator rootFolder="${git.clone.cora.idplogin.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1046,9 +1119,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-metadata">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.metadata">
         <sourceLocator rootFolder="${git.clone.cora.metadata.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1067,9 +1140,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-log4j">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.log4j">
         <sourceLocator rootFolder="${git.clone.cora.log4j.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1088,9 +1161,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-clientdata">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.clientdata">
         <sourceLocator rootFolder="${git.clone.cora.clientdata.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1109,9 +1182,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-clientdata-spies">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.clientdata.spies">
         <sourceLocator rootFolder="${git.clone.cora.clientdata-spies.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1130,9 +1203,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-basicclientdata">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.basicclientdata">
         <sourceLocator rootFolder="${git.clone.cora.basicclientdata.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1151,7 +1224,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="friday-monitoring">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.friday.monitoring" location="${workspace.location}/friday-monitoring" remoteURI="https://github.com/lsu-ub-uu/friday-monitoring">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -1183,12 +1256,12 @@
           &lt;/projectDescription&gt;
         </content>
       </setupTask>
-      <setupTask xsi:type="projects:ProjectsImportTask">
+      <setupTask xsi:type="projects:ProjectsImportTask" id="import.cora.friday.monitoring">
         <sourceLocator rootFolder="${git.clone.friday.monitoring.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-utils">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.utils" location="${workspace.location}/cora-utils" remoteURI="https://github.com/lsu-ub-uu/cora-utils">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -1204,12 +1277,12 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-      <setupTask xsi:type="projects:ProjectsImportTask">
+      <setupTask xsi:type="projects:ProjectsImportTask" id="import.cora.cora.utils">
         <sourceLocator rootFolder="${git.clone.cora.utils.location}"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-jenkins">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.jenkins" location="${workspace.location}/cora-jenkins" remoteURI="https://github.com/lsu-ub-uu/cora-jenkins" pushURI="">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -1241,12 +1314,12 @@
           &lt;/projectDescription&gt;
         </content>
       </setupTask>
-      <setupTask xsi:type="projects:ProjectsImportTask">
+      <setupTask xsi:type="projects:ProjectsImportTask" id="import.cora.cora.jenkins">
         <sourceLocator rootFolder="${git.clone.cora.jenkins.location}"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-deployment">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.deployment" location="${workspace.location}/cora-deployment" remoteURI="https://github.com/lsu-ub-uu/cora-deployment" pushURI="">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -1278,12 +1351,12 @@
           &lt;/projectDescription&gt;
         </content>
       </setupTask>
-      <setupTask xsi:type="projects:ProjectsImportTask">
+      <setupTask xsi:type="projects:ProjectsImportTask" id="import.cora.cora.deployment">
         <sourceLocator rootFolder="${git.clone.cora.deployment.location}"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-datadevelopment">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.datadevelopment" location="${workspace.location}/cora-datadevelopment" remoteURI="https://github.com/lsu-ub-uu/cora-datadevelopment" pushURI="">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -1315,14 +1388,14 @@
           &lt;/projectDescription&gt;
         </content>
       </setupTask>
-      <setupTask xsi:type="projects:ProjectsImportTask">
+      <setupTask xsi:type="projects:ProjectsImportTask" id="import.cora.cora.datadevelopment">
         <sourceLocator rootFolder="${git.clone.cora.datadevelopment.location}"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-login-war">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.login.war">
         <sourceLocator rootFolder="${git.clone.cora.login.war.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1341,9 +1414,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-testutils">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.testutils">
         <sourceLocator rootFolder="${git.clone.cora.testutils.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1362,9 +1435,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-testutils-spies">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.testutils.spies">
         <sourceLocator rootFolder="${git.clone.cora.testutils.spies.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1383,9 +1456,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-contentanalyzer">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.contentanalyzer">
         <sourceLocator rootFolder="${git.clone.cora.contentanalyzer.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1404,9 +1477,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-tikacontentanalyzer">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.tikacontentanalyzer">
         <sourceLocator rootFolder="${git.clone.cora.tikacontentanalyzer.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1425,9 +1498,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-binaryconverter">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.binaryconverter">
         <sourceLocator rootFolder="${git.clone.cora.binaryconverter.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1446,9 +1519,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-idsource">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.idsource">
         <sourceLocator rootFolder="${git.clone.cora.idsource.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1467,9 +1540,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-recordlock">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.cora.cora.recordlock">
         <sourceLocator rootFolder="${git.clone.cora.recordlock.location}" locateNestedProjects="true"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
         <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
@@ -1488,9 +1561,9 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
-  <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
-  <setupTask xsi:type="projects:ProjectsImportTask">
+    </setupTask>
+  </setupTask>
+  <setupTask xsi:type="projects:ProjectsImportTask" id="import.cora.coraeclipse.oomph.Servers">
       <sourceLocator rootFolder="${git.clone.coraeclipse.location}/oomph/Servers"/>
     <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
     <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>

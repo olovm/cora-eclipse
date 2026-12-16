@@ -3,12 +3,19 @@
   <setupTask xsi:type="setup:MacroTask" id="common" macro="CoraCommon.setup#/">
     <description>Apply shared Eclipse settings from common.setup.</description>
   </setupTask>
+  <setupTask xsi:type="setup:MacroTask" id="build" macro="CoraBuild.setup#/">
+    <predecessor href="#import.systemone.systemone"/>
+    <predecessor href="#import.systemone.systemone.docker"/>
+    <predecessor href="#import.systemone.systemone.docker.postgresql"/>
+    <predecessor href="#import.systemone.systemone.docker.fitnesse"/>
+    <predecessor href="#import.systemone.systemone.docker.apache"/>
+    <predecessor href="#import.systemone.systemone.metadata"/>
+    <predecessor href="#import.systemone.systemone.gatekeeper.war"/>
+  </setupTask>
   <setupTask xsi:type="setup:CompoundTask" name="Projects">
     <setupTask xsi:type="setup:CompoundTask" name="systemone">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.systemone.systemone">
         <sourceLocator rootFolder="${git.clone.systemone.location}" locateNestedProjects="true"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone" location="${workspace.location}/systemone" remoteURI="https://github.com/lsu-ub-uu/systemone">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -24,12 +31,10 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="systemone-docker">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.systemone.systemone.docker">
         <sourceLocator rootFolder="${git.clone.systemone.docker.location}" locateNestedProjects="true"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone.docker" location="${workspace.location}/systemone-docker" remoteURI="https://github.com/lsu-ub-uu/systemone-docker">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -45,12 +50,10 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="systemone-docker-postgresql">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.systemone.systemone.docker.postgresql">
         <sourceLocator rootFolder="${git.clone.systemone.docker.postgresql.location}" locateNestedProjects="true"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone.docker.postgresql" location="${workspace.location}/systemone-docker-postgresql" remoteURI="https://github.com/lsu-ub-uu/systemone-docker-postgresql">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -66,12 +69,10 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="systemone-docker-fitnesse">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.systemone.systemone.docker.fitnesse">
         <sourceLocator rootFolder="${git.clone.systemone.docker.fitnesse.location}" locateNestedProjects="true"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone.docker.fitnesse" location="${workspace.location}/systemone-docker-fitnesse" remoteURI="https://github.com/lsu-ub-uu/systemone-docker-fitnesse">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -87,12 +88,10 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="systemone-docker-apache">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.systemone.systemone.docker.apache">
         <sourceLocator rootFolder="${git.clone.systemone.docker.apache.location}" locateNestedProjects="true"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone.docker.apache" location="${workspace.location}/systemone-docker-apache" remoteURI="https://github.com/lsu-ub-uu/systemone-docker-apache">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -108,12 +107,10 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="systemone-metadata">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.systemone.systemone.metadata">
         <sourceLocator rootFolder="${git.clone.systemone.metadata.location}" locateNestedProjects="true"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone.metadata" location="${workspace.location}/systemone-metadata" remoteURI="https://github.com/lsu-ub-uu/systemone-metadata">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -129,12 +126,10 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="systemone-gatekeeper-war">
-      <setupTask xsi:type="maven:MavenImportTask">
+      <setupTask xsi:type="maven:MavenImportTask" id="import.systemone.systemone.gatekeeper.war">
         <sourceLocator rootFolder="${git.clone.systemone.gatekeeper.war.location}" locateNestedProjects="true"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
-        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone.gatekeeper.war" location="${workspace.location}/systemone-gatekeeper-war" remoteURI="https://github.com/lsu-ub-uu/systemone-gatekeeper-war">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -150,8 +145,8 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
-    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    </setupTask>
+  </setupTask>
   <setupTask xsi:type="setup.workingsets:WorkingSetTask">
     <workingSet name="SystemOne">
       <predicate xsi:type="predicates:AndPredicate">
