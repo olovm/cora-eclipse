@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<setup:Macro xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:launching="http://www.eclipse.org/oomph/setup/launching/1.0" xmlns:setup="http://www.eclipse.org/oomph/setup/1.0" xmi:version="2.0" xsi:schemaLocation="http://www.eclipse.org/oomph/setup/launching/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Launching.ecore" label="Cora Maven builds">
+  <setupTask xsi:type="launching:LaunchTask" id="mvnPomCleanInstallAllButDocker" launcher="mvnPomCleanInstallAllButDocker">
+    <description>launch external script mvnPomCleanInstallAllButDocker.sh </description>
+  </setupTask>
+  <setupTask xsi:type="launching:LaunchTask" id="mvnPomCleanInstallDevDocker" launcher="mvnPomCleanInstallDevDocker">
+    <predecessor href="#mvnPomCleanInstallAllButDocker"/>
+    <description>launch external script mvnPomCleanInstallDevDocker.sh</description>
+  </setupTask>
+</setup:Macro>
