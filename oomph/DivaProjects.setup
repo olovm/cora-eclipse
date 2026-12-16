@@ -1,0 +1,278 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<setup:Project xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:git="http://www.eclipse.org/oomph/setup/git/1.0" xmlns:jdt="http://www.eclipse.org/oomph/setup/jdt/1.0" xmlns:launching="http://www.eclipse.org/oomph/setup/launching/1.0" xmlns:maven="http://www.eclipse.org/oomph/setup/maven/1.0" xmlns:predicates="http://www.eclipse.org/oomph/predicates/1.0" xmlns:projects="http://www.eclipse.org/oomph/setup/projects/1.0" xmlns:resources="http://www.eclipse.org/oomph/resources/1.0" xmlns:setup="http://www.eclipse.org/oomph/setup/1.0" xmlns:setup.p2="http://www.eclipse.org/oomph/setup/p2/1.0" xmlns:setup.workingsets="http://www.eclipse.org/oomph/setup/workingsets/1.0" xmi:version="2.0" xsi:schemaLocation="http://www.eclipse.org/oomph/setup/git/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Git.ecore http://www.eclipse.org/oomph/setup/jdt/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/JDT.ecore http://www.eclipse.org/oomph/setup/launching/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Launching.ecore http://www.eclipse.org/oomph/setup/maven/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Maven.ecore http://www.eclipse.org/oomph/predicates/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Predicates.ecore http://www.eclipse.org/oomph/setup/projects/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Projects.ecore http://www.eclipse.org/oomph/resources/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Resources.ecore http://www.eclipse.org/oomph/setup/workingsets/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/SetupWorkingSets.ecore" name="diva" label="DiVA projects">
+  <setupTask xsi:type="setup:MacroTask" id="common" macro="common.setup#/">
+    <description>Apply shared Eclipse settings from common.setup.</description>
+  </setupTask>
+  <setupTask xsi:type="setup:CompoundTask" name="Projects">
+    <setupTask xsi:type="setup:CompoundTask" name="diva-docker-solr">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.docker.solr.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.solr" location="${workspace.location}/diva-docker-solr" remoteURI="https://github.com/lsu-ub-uu/diva-docker-solr" pushURI="">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="diva-cora">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.cora.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.cora" location="${workspace.location}/diva-cora" remoteURI="https://github.com/lsu-ub-uu/diva-cora">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="diva-client">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.client.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.client" location="${workspace.location}/diva-client" remoteURI="https://github.com/lsu-ub-uu/diva-client">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>diva-client</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/diva-client</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="diva-docker-divaclient">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.docker.divaclient.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.divaclient" location="${workspace.location}/diva-docker-divaclient" remoteURI="https://github.com/lsu-ub-uu/diva-docker-divaclient">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>diva-docker-divaclient</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/diva-docker-divaclient</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="diva-docker-apache">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.docker.apache.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.apache" location="${workspace.location}/diva-docker-apache" remoteURI="https://github.com/lsu-ub-uu/diva-docker-apache">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>diva-docker-apache</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/diva-docker-apache</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="diva-gatekeeper-war">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.gatekeeper.war.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.gatekeeper.war" location="${workspace.location}/diva-gatekeeper-war" remoteURI="https://github.com/lsu-ub-uu/diva-gatekeeper-war">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="diva-cora-docker-fitnesse">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.cora.docker.fitnesse.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.cora.docker.fitnesse" location="${workspace.location}/diva-cora-docker-fitnesse" remoteURI="https://github.com/lsu-ub-uu/diva-cora-docker-fitnesse">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="diva-cora-fitnesse">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.cora.fitnesse.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.cora.fitnesse" location="${workspace.location}/diva-cora-fitnesse" remoteURI="https://github.com/lsu-ub-uu/diva-cora-fitnesse">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="diva-docker-cora">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.docker.cora.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.cora" location="${workspace.location}/diva-docker-cora" remoteURI="https://github.com/lsu-ub-uu/diva-docker-cora">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="diva-docker-gatekeeper">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.docker.gatekeeper.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.gatekeeper" location="${workspace.location}/diva-docker-gatekeeper" remoteURI="https://github.com/lsu-ub-uu/diva-docker-gatekeeper">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="diva-docker-postgresql">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.docker.postgresql.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.postgresql" location="${workspace.location}/diva-docker-postgresql" remoteURI="https://github.com/lsu-ub-uu/diva-docker-postgresql">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>diva-docker-postgresql</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/diva-docker-postgresql</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="diva-docker-urnnbn">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.docker.urnnbn.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.urnnbn" location="${workspace.location}/diva-docker-urnnbn" remoteURI="https://github.com/lsu-ub-uu/diva-docker-urnnbn">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>diva-docker-urnnbn</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/diva-docker-urnnbn</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="diva-metadata">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.diva.metadata.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.metadata" location="${workspace.location}/diva-metadata" remoteURI="https://github.com/lsu-ub-uu/diva-metadata">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+  </setupTask>
+  <setupTask xsi:type="setup.workingsets:WorkingSetTask">
+    <workingSet name="DiVA">
+      <predicate xsi:type="predicates:AndPredicate">
+        <operand xsi:type="predicates:NamePredicate" pattern="diva.*"/>
+        <operand xsi:type="predicates:NotPredicate">
+          <operand xsi:type="predicates:NamePredicate" pattern="diva-docker.*"/>
+        </operand>
+        <operand xsi:type="predicates:NotPredicate">
+          <operand xsi:type="predicates:NamePredicate" pattern="diva-cora-docker.*"/>
+        </operand>
+      </predicate>
+    </workingSet>
+    <workingSet name="diva-docker">
+      <predicate xsi:type="predicates:OrPredicate">
+        <operand xsi:type="predicates:NamePredicate" pattern="diva-cora-docker.*"/>
+        <operand xsi:type="predicates:NamePredicate" pattern="diva-docker.*"/>
+      </predicate>
+    </workingSet>
+    <description>The dynamic working sets for ${scope.project.label}</description>
+  </setupTask>
+  <stream name="master" label="Master"/>
+  <logicalProjectContainer xsi:type="setup:ProjectCatalog" href="index:/org.eclipse.setup#//@projectCatalogs[name='org.eclipse']"/>
+  <description>DiVA repositories, including DiVA-specific Docker repositories. Select this setup together with the common settings macro reference.</description>
+</setup:Project>

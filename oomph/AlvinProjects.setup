@@ -1,0 +1,275 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<setup:Project xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:git="http://www.eclipse.org/oomph/setup/git/1.0" xmlns:jdt="http://www.eclipse.org/oomph/setup/jdt/1.0" xmlns:launching="http://www.eclipse.org/oomph/setup/launching/1.0" xmlns:maven="http://www.eclipse.org/oomph/setup/maven/1.0" xmlns:predicates="http://www.eclipse.org/oomph/predicates/1.0" xmlns:projects="http://www.eclipse.org/oomph/setup/projects/1.0" xmlns:resources="http://www.eclipse.org/oomph/resources/1.0" xmlns:setup="http://www.eclipse.org/oomph/setup/1.0" xmlns:setup.p2="http://www.eclipse.org/oomph/setup/p2/1.0" xmlns:setup.workingsets="http://www.eclipse.org/oomph/setup/workingsets/1.0" xmi:version="2.0" xsi:schemaLocation="http://www.eclipse.org/oomph/setup/git/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Git.ecore http://www.eclipse.org/oomph/setup/jdt/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/JDT.ecore http://www.eclipse.org/oomph/setup/launching/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Launching.ecore http://www.eclipse.org/oomph/setup/maven/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Maven.ecore http://www.eclipse.org/oomph/predicates/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Predicates.ecore http://www.eclipse.org/oomph/setup/projects/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Projects.ecore http://www.eclipse.org/oomph/resources/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Resources.ecore http://www.eclipse.org/oomph/setup/workingsets/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/SetupWorkingSets.ecore" name="alvin" label="Alvin projects">
+  <setupTask xsi:type="setup:MacroTask" id="common" macro="common.setup#/">
+    <description>Apply shared Eclipse settings from common.setup.</description>
+  </setupTask>
+  <setupTask xsi:type="setup:CompoundTask" name="Projects">
+    <setupTask xsi:type="setup:CompoundTask" name="alvin-docker-solr">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.alvin.docker.solr.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.docker.solr" location="${workspace.location}/alvin-docker-solr" remoteURI="https://github.com/lsu-ub-uu/alvin-docker-solr" pushURI="">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="alvin-cora">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.alvin.cora.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.cora" location="${workspace.location}/alvin-cora" remoteURI="https://github.com/lsu-ub-uu/alvin-cora">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="alvin-gatekeeper-war">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.alvin.gatekeeper.war.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.gatekeeper.war" location="${workspace.location}/alvin-gatekeeper-war" remoteURI="https://github.com/lsu-ub-uu/alvin-gatekeeper-war">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="alvin-cora-docker-fitnesse">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.alvin.cora.docker.fitnesse.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.cora.docker.fitnesse" location="${workspace.location}/alvin-cora-docker-fitnesse" remoteURI="https://github.com/lsu-ub-uu/alvin-cora-docker-fitnesse">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="alvin-cora-fitnesse">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.alvin.cora.fitnesse.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.cora.fitnesse" location="${workspace.location}/alvin-cora-fitnesse" remoteURI="https://github.com/lsu-ub-uu/alvin-cora-fitnesse">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="alvin-docker-cora">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.alvin.docker.cora.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.docker.cora" location="${workspace.location}/alvin-docker-cora" remoteURI="https://github.com/lsu-ub-uu/alvin-docker-cora">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="alvin-docker-apache">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.alvin.docker.apache.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.docker.apache" location="${workspace.location}/alvin-docker-apache" remoteURI="https://github.com/lsu-ub-uu/alvin-docker-apache">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>alvin-docker-apache</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/alvin-docker-apache</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="alvin-docker-gatekeeper">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.alvin.docker.gatekeeper.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.docker.gatekeeper" location="${workspace.location}/alvin-docker-gatekeeper" remoteURI="https://github.com/lsu-ub-uu/alvin-docker-gatekeeper">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="alvin-docker-postgresql">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.alvin.docker.postgresql.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.docker.postgresql" location="${workspace.location}/alvin-docker-postgresql" remoteURI="https://github.com/lsu-ub-uu/alvin-docker-postgresql">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>alvin-docker-postgresql</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/alvin-docker-postgresql</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="alvin-docker-client">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.alvin.docker.client.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.docker.client" location="${workspace.location}/alvin-docker-client" remoteURI="https://github.com/lsu-ub-uu/alvin-docker-client">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>alvin-docker-client</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/alvin-docker-client</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="alvin-metadata">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.alvin.metadata.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.metadata" location="${workspace.location}/alvin-metadata" remoteURI="https://github.com/lsu-ub-uu/alvin-metadata">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="alvin-client">
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.client" location="${workspace.location}/alvin-client" remoteURI="https://github.com/lsu-ub-uu/alvin-client.git" pushURI="">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>alvin-client</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/alvin-client</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+      <setupTask xsi:type="setup:ResourceCreationTask" targetURL="${workspace.location|uri}/alvin-client/.project">
+        <description>Add project file to make import of project into eclipse work</description>
+        <content>
+          &lt;?xml version="1.0" encoding="UTF-8"?&gt;
+          &lt;projectDescription&gt;
+          	&lt;name&gt;alvin-client&lt;/name&gt;
+          	&lt;comment&gt;&lt;/comment&gt;
+          	&lt;projects&gt;
+          	&lt;/projects&gt;
+          	&lt;buildSpec&gt;
+          	&lt;/buildSpec&gt;
+          	&lt;natures&gt;
+          	&lt;/natures&gt;
+          &lt;/projectDescription&gt;
+        </content>
+      </setupTask>
+      <setupTask xsi:type="projects:ProjectsImportTask">
+        <sourceLocator rootFolder="${git.clone.alvin.client.location}"/>
+      </setupTask>
+    </setupTask>
+  </setupTask>
+  <setupTask xsi:type="setup.workingsets:WorkingSetTask">
+    <workingSet name="Alvin">
+      <predicate xsi:type="predicates:AndPredicate">
+        <operand xsi:type="predicates:NamePredicate" pattern="alvin.*"/>
+        <operand xsi:type="predicates:NotPredicate">
+          <operand xsi:type="predicates:NamePredicate" pattern="alvin-docker.*"/>
+        </operand>
+        <operand xsi:type="predicates:NotPredicate">
+          <operand xsi:type="predicates:NamePredicate" pattern="alvin-cora-docker.*"/>
+        </operand>
+      </predicate>
+    </workingSet>
+    <workingSet name="alvin-docker">
+      <predicate xsi:type="predicates:OrPredicate">
+        <operand xsi:type="predicates:NamePredicate" pattern="alvin-cora-docker.*"/>
+        <operand xsi:type="predicates:NamePredicate" pattern="alvin-docker.*"/>
+      </predicate>
+    </workingSet>
+    <description>The dynamic working sets for ${scope.project.label}</description>
+  </setupTask>
+  <stream name="master" label="Master"/>
+  <logicalProjectContainer xsi:type="setup:ProjectCatalog" href="index:/org.eclipse.setup#//@projectCatalogs[name='org.eclipse']"/>
+  <description>Alvin repositories, including Alvin-specific Docker repositories. Select this setup together with the common settings macro reference.</description>
+</setup:Project>

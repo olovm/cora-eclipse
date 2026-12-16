@@ -1,0 +1,359 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<setup:Project xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:git="http://www.eclipse.org/oomph/setup/git/1.0" xmlns:jdt="http://www.eclipse.org/oomph/setup/jdt/1.0" xmlns:launching="http://www.eclipse.org/oomph/setup/launching/1.0" xmlns:maven="http://www.eclipse.org/oomph/setup/maven/1.0" xmlns:predicates="http://www.eclipse.org/oomph/predicates/1.0" xmlns:projects="http://www.eclipse.org/oomph/setup/projects/1.0" xmlns:resources="http://www.eclipse.org/oomph/resources/1.0" xmlns:setup="http://www.eclipse.org/oomph/setup/1.0" xmlns:setup.p2="http://www.eclipse.org/oomph/setup/p2/1.0" xmlns:setup.workingsets="http://www.eclipse.org/oomph/setup/workingsets/1.0" xmi:version="2.0" xsi:schemaLocation="http://www.eclipse.org/oomph/setup/git/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Git.ecore http://www.eclipse.org/oomph/setup/jdt/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/JDT.ecore http://www.eclipse.org/oomph/setup/launching/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Launching.ecore http://www.eclipse.org/oomph/setup/maven/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Maven.ecore http://www.eclipse.org/oomph/predicates/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Predicates.ecore http://www.eclipse.org/oomph/setup/projects/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Projects.ecore http://www.eclipse.org/oomph/resources/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Resources.ecore http://www.eclipse.org/oomph/setup/workingsets/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/SetupWorkingSets.ecore" name="coradockers" label="Cora Docker projects">
+  <setupTask xsi:type="setup:MacroTask" id="common" macro="common.setup#/">
+    <description>Apply shared Eclipse settings from common.setup.</description>
+  </setupTask>
+  <setupTask xsi:type="setup:CompoundTask" name="Projects">
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-jsclient">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.jsclient.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.jsclient" location="${workspace.location}/cora-docker-jsclient" remoteURI="https://github.com/lsu-ub-uu/cora-docker-jsclient">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-api-helper">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.apihelper.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.apihelper" location="${workspace.location}/cora-docker-api-helper" remoteURI="https://github.com/lsu-ub-uu/cora-docker-api-helper">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-api-helper</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-docker-api-helper</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-urnnbn">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.urnnbn.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.urnnbn" location="${workspace.location}/cora-docker-urnnbn" remoteURI="https://github.com/lsu-ub-uu/cora-docker-urnnbn">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-urnnbn</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-docker-urnnbn</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-apache">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.apache.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.apache" location="${workspace.location}/cora-docker-apache" remoteURI="https://github.com/lsu-ub-uu/cora-docker-apache">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-apache</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-docker-apache</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-console">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.console.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.console" location="${workspace.location}/cora-docker-console" remoteURI="https://github.com/lsu-ub-uu/cora-docker-console">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-console</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-docker-console</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-gatekeeper">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.gatekeeper.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.gatekeeper" location="${workspace.location}/cora-docker-gatekeeper" remoteURI="https://github.com/lsu-ub-uu/cora-docker-gatekeeper">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-varnish">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.varnish.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.varnish" location="${workspace.location}/cora-docker-varnish" remoteURI="https://github.com/lsu-ub-uu/cora-docker-varnish">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-varnish</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-docker-varnish</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-login">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.login.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.login" location="${workspace.location}/cora-docker-login" remoteURI="https://github.com/lsu-ub-uu/cora-docker-login">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-login</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-docker-login</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-nfs">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.nfs.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.nfs" location="${workspace.location}/cora-docker-nfs" remoteURI="https://github.com/lsu-ub-uu/cora-docker-nfs" pushURI="">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-nfs</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-docker-nfs</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-fedora">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.fedora.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.fedora" location="${workspace.location}/cora-docker-fedora" remoteURI="https://github.com/lsu-ub-uu/cora-docker-fedora" pushURI="">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-fedora</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-docker-fedora</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-postgresql">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.postgresql.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.postgresql" location="${workspace.location}/cora-docker-postgresql" remoteURI="https://github.com/lsu-ub-uu/cora-docker-postgresql" pushURI="">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-postgresql</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-docker-postgresql</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-binaryconverter">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.binaryconverter.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.binaryconverter" location="${workspace.location}/cora-docker-binaryconverter" remoteURI="https://github.com/lsu-ub-uu/cora-docker-binaryconverter" pushURI="">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-binaryconverter</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-docker-binaryconverter</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-solr">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.solr.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.solr" location="${workspace.location}/cora-docker-solr" remoteURI="https://github.com/lsu-ub-uu/cora-docker-solr" pushURI="">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-rabbitmq">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.rabbitmq.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.rabbitmq" location="${workspace.location}/cora-docker-rabbitmq" remoteURI="https://github.com/lsu-ub-uu/cora-docker-rabbitmq" pushURI="">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-iipimageserver">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.iipimageserver.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.iipimageserver" location="${workspace.location}/cora-docker-iipimageserver" remoteURI="https://github.com/lsu-ub-uu/cora-docker-iipimageserver" pushURI="">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-iipimageserver</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-idplogin">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.idplogin.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.idplogin" location="${workspace.location}/cora-docker-idplogin" remoteURI="https://github.com/lsu-ub-uu/cora-docker-idplogin">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-tomcat">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.tomcat.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.tomcat" location="${workspace.location}/cora-docker-tomcat" remoteURI="https://github.com/lsu-ub-uu/cora-docker-tomcat" pushURI="">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-tomcat</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-docker-tomcat</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="cora-docker-java">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.cora.docker.java.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.java" location="${workspace.location}/cora-docker-java" remoteURI="https://github.com/lsu-ub-uu/cora-docker-java" pushURI="">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-docker-tomcat</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-docker-tomcat</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+  </setupTask>
+  <setupTask xsi:type="setup.workingsets:WorkingSetTask">
+    <workingSet name="cora-docker" id="">
+      <predicate xsi:type="predicates:NamePredicate" pattern="cora-docker.*"/>
+    </workingSet>
+    <description>The dynamic working sets for ${scope.project.label}</description>
+  </setupTask>
+  <stream name="master" label="Master"/>
+  <logicalProjectContainer xsi:type="setup:ProjectCatalog" href="index:/org.eclipse.setup#//@projectCatalogs[name='org.eclipse']"/>
+  <description>Shared Cora Docker repositories. Select this setup together with the common settings macro reference.</description>
+</setup:Project>

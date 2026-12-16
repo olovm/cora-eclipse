@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<setup:Project xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:git="http://www.eclipse.org/oomph/setup/git/1.0" xmlns:jdt="http://www.eclipse.org/oomph/setup/jdt/1.0" xmlns:launching="http://www.eclipse.org/oomph/setup/launching/1.0" xmlns:maven="http://www.eclipse.org/oomph/setup/maven/1.0" xmlns:predicates="http://www.eclipse.org/oomph/predicates/1.0" xmlns:projects="http://www.eclipse.org/oomph/setup/projects/1.0" xmlns:resources="http://www.eclipse.org/oomph/resources/1.0" xmlns:setup="http://www.eclipse.org/oomph/setup/1.0" xmlns:setup.p2="http://www.eclipse.org/oomph/setup/p2/1.0" xmlns:setup.workingsets="http://www.eclipse.org/oomph/setup/workingsets/1.0" xmi:version="2.0" xsi:schemaLocation="http://www.eclipse.org/oomph/setup/git/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Git.ecore http://www.eclipse.org/oomph/setup/jdt/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/JDT.ecore http://www.eclipse.org/oomph/setup/launching/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Launching.ecore http://www.eclipse.org/oomph/setup/maven/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Maven.ecore http://www.eclipse.org/oomph/predicates/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Predicates.ecore http://www.eclipse.org/oomph/setup/projects/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Projects.ecore http://www.eclipse.org/oomph/resources/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/Resources.ecore http://www.eclipse.org/oomph/setup/workingsets/1.0 https://raw.githubusercontent.com/eclipse-oomph/oomph/master/setups/models/SetupWorkingSets.ecore" name="systemone" label="SystemOne projects">
+  <setupTask xsi:type="setup:MacroTask" id="common" macro="common.setup#/">
+    <description>Apply shared Eclipse settings from common.setup.</description>
+  </setupTask>
+  <setupTask xsi:type="setup:CompoundTask" name="Projects">
+    <setupTask xsi:type="setup:CompoundTask" name="systemone">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.systemone.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone" location="${workspace.location}/systemone" remoteURI="https://github.com/lsu-ub-uu/systemone">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="systemone-docker">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.systemone.docker.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone.docker" location="${workspace.location}/systemone-docker" remoteURI="https://github.com/lsu-ub-uu/systemone-docker">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="systemone-docker-postgresql">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.systemone.docker.postgresql.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone.docker.postgresql" location="${workspace.location}/systemone-docker-postgresql" remoteURI="https://github.com/lsu-ub-uu/systemone-docker-postgresql">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>systemone-docker-postgresql</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/systemone-docker-postgresql</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="systemone-docker-fitnesse">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.systemone.docker.fitnesse.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone.docker.fitnesse" location="${workspace.location}/systemone-docker-fitnesse" remoteURI="https://github.com/lsu-ub-uu/systemone-docker-fitnesse">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>systemone-docker-fitnesse</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/systemone-docker-fitnesse</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="systemone-docker-apache">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.systemone.docker.apache.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone.docker.apache" location="${workspace.location}/systemone-docker-apache" remoteURI="https://github.com/lsu-ub-uu/systemone-docker-apache">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>systemone-docker-apache</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/systemone-docker-apache</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="systemone-metadata">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.systemone.metadata.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone.metadata" location="${workspace.location}/systemone-metadata" remoteURI="https://github.com/lsu-ub-uu/systemone-metadata">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    <setupTask xsi:type="setup:CompoundTask" name="systemone-gatekeeper-war">
+      <setupTask xsi:type="maven:MavenImportTask">
+        <sourceLocator rootFolder="${git.clone.systemone.gatekeeper.war.location}" locateNestedProjects="true"/>
+      </setupTask>
+      <setupTask xsi:type="git:GitCloneTask" id="git.clone.systemone.gatekeeper.war" location="${workspace.location}/systemone-gatekeeper-war" remoteURI="https://github.com/lsu-ub-uu/systemone-gatekeeper-war">
+        <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
+          <detail key="inherit">
+            <value>https://github.com/lsu-ub-uu/</value>
+          </detail>
+          <detail key="label">
+            <value>cora-parent</value>
+          </detail>
+          <detail key="target">
+            <value>https://github.com/lsu-ub-uu/cora-parent</value>
+          </detail>
+        </annotation>
+        <description>${scope.project.label}</description>
+      </setupTask>
+    </setupTask>
+    </setupTask>
+  <setupTask xsi:type="setup.workingsets:WorkingSetTask">
+    <workingSet name="SystemOne">
+      <predicate xsi:type="predicates:AndPredicate">
+        <operand xsi:type="predicates:NamePredicate" pattern="systemone.*"/>
+        <operand xsi:type="predicates:NotPredicate">
+          <operand xsi:type="predicates:NamePredicate" pattern="systemone-docker.*"/>
+        </operand>
+      </predicate>
+    </workingSet>
+    <workingSet name="SystemOne-docker">
+      <predicate xsi:type="predicates:NamePredicate" pattern="systemone-docker.*"/>
+    </workingSet>
+    </setupTask>
+  <stream name="master" label="Master">
+    <setupTask xsi:type="setup:EclipseIniTask" disabled="true" option="-Doomph.redirection.coraforeclipse" value="=https://git.eclipse.org/c/coraforeclipse/org.eclipse.coraforeclipse.git/plain/.../home/CoraForEclipse.setup-&gt;${git.clone.coraforeclipse.location|uri}/.../home/CoraForEclipse.setup" vm="true">
+      <description>
+        Set an Oomph redirection system property to redirect the logical location of this setup to its physical location in the Git clone.
+        Before enabling this task, replace '...' with the repository path of this setup's containing project.
+      </description>
+    </setupTask>
+  </stream>
+  <logicalProjectContainer xsi:type="setup:ProjectCatalog" href="index:/org.eclipse.setup#//@projectCatalogs[name='org.eclipse']"/>
+  <description>SystemOne repositories, including SystemOne-specific Docker repositories. Select this setup together with the common settings macro reference.</description>
+</setup:Project>
