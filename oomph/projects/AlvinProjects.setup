@@ -22,7 +22,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="alvin-cora">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.alvin.cora.location}" locateNestedProjects="true"/>
@@ -41,7 +41,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="alvin-gatekeeper-war">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.alvin.gatekeeper.war.location}" locateNestedProjects="true"/>
@@ -60,7 +60,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="alvin-cora-docker-fitnesse">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.alvin.cora.docker.fitnesse.location}" locateNestedProjects="true"/>
@@ -79,7 +79,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="alvin-cora-fitnesse">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.alvin.cora.fitnesse.location}" locateNestedProjects="true"/>
@@ -98,7 +98,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="alvin-docker-cora">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.alvin.docker.cora.location}" locateNestedProjects="true"/>
@@ -117,7 +117,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="alvin-docker-apache">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.alvin.docker.apache.location}" locateNestedProjects="true"/>
@@ -136,7 +136,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="alvin-docker-gatekeeper">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.alvin.docker.gatekeeper.location}" locateNestedProjects="true"/>
@@ -155,7 +155,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="alvin-docker-postgresql">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.alvin.docker.postgresql.location}" locateNestedProjects="true"/>
@@ -174,7 +174,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="alvin-docker-client">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.alvin.docker.client.location}" locateNestedProjects="true"/>
@@ -193,7 +193,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="alvin-metadata">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.alvin.metadata.location}" locateNestedProjects="true"/>
@@ -212,7 +212,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="alvin-client">
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.alvin.client" location="${workspace.location}/alvin-client" remoteURI="https://github.com/lsu-ub-uu/alvin-client.git" pushURI="">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -247,8 +247,8 @@
       <setupTask xsi:type="projects:ProjectsImportTask">
         <sourceLocator rootFolder="${git.clone.alvin.client.location}"/>
       </setupTask>
-    </setupTask>
-  </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+  <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
   <setupTask xsi:type="setup.workingsets:WorkingSetTask">
     <workingSet name="Alvin">
       <predicate xsi:type="predicates:AndPredicate">

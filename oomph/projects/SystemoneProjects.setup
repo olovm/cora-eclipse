@@ -22,7 +22,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="systemone-docker">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.systemone.docker.location}" locateNestedProjects="true"/>
@@ -41,7 +41,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="systemone-docker-postgresql">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.systemone.docker.postgresql.location}" locateNestedProjects="true"/>
@@ -60,7 +60,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="systemone-docker-fitnesse">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.systemone.docker.fitnesse.location}" locateNestedProjects="true"/>
@@ -79,7 +79,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="systemone-docker-apache">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.systemone.docker.apache.location}" locateNestedProjects="true"/>
@@ -98,7 +98,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="systemone-metadata">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.systemone.metadata.location}" locateNestedProjects="true"/>
@@ -117,7 +117,7 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="systemone-gatekeeper-war">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.systemone.gatekeeper.war.location}" locateNestedProjects="true"/>
@@ -136,8 +136,8 @@
         </annotation>
         <description>${scope.project.label}</description>
       </setupTask>
-    </setupTask>
-    </setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
+    <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/><successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/></setupTask>
   <setupTask xsi:type="setup.workingsets:WorkingSetTask">
     <workingSet name="SystemOne">
       <predicate xsi:type="predicates:AndPredicate">
