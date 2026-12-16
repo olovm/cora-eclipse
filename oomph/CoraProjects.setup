@@ -18,9 +18,9 @@
     label="Cora projects">
   <setupTask
       xsi:type="jdt:JRETask"
-      version="JavaSE-23"
-      location="${jre.location-23}"
-      name="JRE for JavaSE-23">
+      version="JavaSE-25"
+      location="${jre.location-25}"
+      name="JRE for JavaSE-25">
     <description>Define the JRE needed to compile and run the Java projects of ${scope.project.label}</description>
   </setupTask>
   <setupTask
@@ -67,8 +67,8 @@
   <setupTask
       xsi:type="setup:VariableTask"
       name="eclipse.target.platform"
-      value="2025-09"
-      defaultValue="2025-09"
+      value="2026-12"
+      defaultValue="2026-12"
       storageURI="scope://Workspace"/>
   <setupTask
       xsi:type="setup.p2:P2Task">

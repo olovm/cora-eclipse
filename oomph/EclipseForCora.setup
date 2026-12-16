@@ -25,8 +25,8 @@
     <repository
         url="${oomph.update.url}"/>
   </setupTask>
-  <version name="2026-12"
-      label="2026-12"
+  <version name="2026-12  Eclipse for Cora"
+      label="2026-12 Eclipse environment for Cora"
       requiredJavaVersion="25">
     <annotation
         source="http://www.eclipse.org/oomph/setup/BrandingInfo">

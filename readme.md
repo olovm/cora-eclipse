@@ -5,14 +5,6 @@ I am running this on linux so, change as needed for other platforms.
 ## Please note add serverRestUrl
 The info is found under Finishing up, your first startup of the environment / point 7, in this document
 
-## Temporary workaround for m2e-wtp not supporting java 25
-**If you have used this workaround before can you remove it now**
-The problem manifests itself by maven update projects does not find java 25 support, and deployment does not work as expected. To fix add the following to your m2/settings.xml file (in your active profile if you have one)
-```xml
-<properties>
-	<java.release.version>24</java.release.version>
-</properties>
-```
 ## Before you begin
 1. Make sure you have git and docker set up on your local machine
 2. Make a directory where you want everything installed /x/y/z/cora (/mnt/depot/cora)
@@ -61,7 +53,7 @@ If you are uncertain use option **1. https://github.com/lsu-ub-uu/**
 There are a few things that needs to be choosen in the installer<br>
 First of all switch to **advanced mode** in the installer
  1. Browse for setup files for eclipse, **/home/yourUserName/workspace/cora-eclipse/oomph/EclipseForCora.setup** (use the plussign to add)
- 2. Product version, set it to: **2026-06 Eclipse environment for Cora**
+ 2. Product version, set it to: **2026-12 Eclipse environment for Cora**
  3. Java 25+ VM, set it to: /usr/lib/jvm/**java-25-openjdk**
  
 next step
@@ -76,7 +68,7 @@ next step
  3. Fill in path for "Installation location": set it to **/home/yourUserName/eclipse**
  4. Choose Workspace location rule: **Located in the absolute folder location**
  5. Fill in path for "Workspace location": **/home/yourUserName/workspace**
- 6. Fill in path for "JRE 23 Location": **/usr/lib/jvm/java-25-openjdk**
+ 6. Fill in path for "JRE 25 Location": **/usr/lib/jvm/java-25-openjdk**
  
 next step<br>
 
