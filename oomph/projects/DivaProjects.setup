@@ -7,6 +7,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-solr">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.solr.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.solr" location="${workspace.location}/diva-docker-solr" remoteURI="https://github.com/lsu-ub-uu/diva-docker-solr" pushURI="">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -26,6 +28,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-cora">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.cora.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.cora" location="${workspace.location}/diva-cora" remoteURI="https://github.com/lsu-ub-uu/diva-cora">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -45,6 +49,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-client">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.client.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.client" location="${workspace.location}/diva-client" remoteURI="https://github.com/lsu-ub-uu/diva-client">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -64,6 +70,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-divaclient">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.divaclient.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.divaclient" location="${workspace.location}/diva-docker-divaclient" remoteURI="https://github.com/lsu-ub-uu/diva-docker-divaclient">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -83,6 +91,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-apache">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.apache.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.apache" location="${workspace.location}/diva-docker-apache" remoteURI="https://github.com/lsu-ub-uu/diva-docker-apache">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -102,6 +112,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-gatekeeper-war">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.gatekeeper.war.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.gatekeeper.war" location="${workspace.location}/diva-gatekeeper-war" remoteURI="https://github.com/lsu-ub-uu/diva-gatekeeper-war">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -121,6 +133,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-cora-docker-fitnesse">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.cora.docker.fitnesse.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.cora.docker.fitnesse" location="${workspace.location}/diva-cora-docker-fitnesse" remoteURI="https://github.com/lsu-ub-uu/diva-cora-docker-fitnesse">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -140,6 +154,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-cora-fitnesse">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.cora.fitnesse.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.cora.fitnesse" location="${workspace.location}/diva-cora-fitnesse" remoteURI="https://github.com/lsu-ub-uu/diva-cora-fitnesse">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -159,6 +175,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-cora">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.cora.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.cora" location="${workspace.location}/diva-docker-cora" remoteURI="https://github.com/lsu-ub-uu/diva-docker-cora">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -178,6 +196,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-gatekeeper">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.gatekeeper.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.gatekeeper" location="${workspace.location}/diva-docker-gatekeeper" remoteURI="https://github.com/lsu-ub-uu/diva-docker-gatekeeper">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -197,6 +217,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-postgresql">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.postgresql.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.postgresql" location="${workspace.location}/diva-docker-postgresql" remoteURI="https://github.com/lsu-ub-uu/diva-docker-postgresql">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -216,6 +238,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-urnnbn">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.urnnbn.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.urnnbn" location="${workspace.location}/diva-docker-urnnbn" remoteURI="https://github.com/lsu-ub-uu/diva-docker-urnnbn">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
@@ -235,6 +259,8 @@
     <setupTask xsi:type="setup:CompoundTask" name="diva-metadata">
       <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.metadata.location}" locateNestedProjects="true"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallAllButDocker"/>
+        <successor href="CoraCommon.setup#mvnPomCleanInstallDevDocker"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.metadata" location="${workspace.location}/diva-metadata" remoteURI="https://github.com/lsu-ub-uu/diva-metadata">
         <annotation source="http://www.eclipse.org/oomph/setup/InducedChoices">
