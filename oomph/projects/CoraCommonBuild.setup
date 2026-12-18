@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<setup:Macro
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:launching="http://www.eclipse.org/oomph/setup/launching/1.0"
+    xmlns:setup="http://www.eclipse.org/oomph/setup/1.0"
+    xmi:version="2.0"
+    label="Common Maven build tasks">
+  <setupTask xsi:type="launching:LaunchTask"
+             id="mvnPomCleanInstallAllButDocker"
+             launcher="mvnPomCleanInstallAllButDocker">
+    <description>Run the common Maven clean install after selected projects have been imported.</description>
+  </setupTask>
+  <setupTask xsi:type="launching:LaunchTask"
+             id="mvnPomCleanInstallDevDocker"
+             launcher="mvnPomCleanInstallDevDocker">
+    <predecessor href="#mvnPomCleanInstallAllButDocker"/>
+    <description>Run the development Docker Maven clean install after the first common build.</description>
+  </setupTask>
+</setup:Macro>

@@ -3,24 +3,9 @@
   <setupTask xsi:type="setup:MacroTask" id="common" macro="CoraCommon.setup#/">
     <description>Apply shared Eclipse settings from common.setup.</description>
   </setupTask>
-  <setupTask xsi:type="setup:MacroTask" id="build" macro="CoraBuild.setup#/">
-    <predecessor href="#import.diva.diva.docker.solr"/>
-    <predecessor href="#import.diva.diva.cora"/>
-    <predecessor href="#import.diva.diva.client"/>
-    <predecessor href="#import.diva.diva.docker.divaclient"/>
-    <predecessor href="#import.diva.diva.docker.apache"/>
-    <predecessor href="#import.diva.diva.gatekeeper.war"/>
-    <predecessor href="#import.diva.diva.cora.docker.fitnesse"/>
-    <predecessor href="#import.diva.diva.cora.fitnesse"/>
-    <predecessor href="#import.diva.diva.docker.cora"/>
-    <predecessor href="#import.diva.diva.docker.gatekeeper"/>
-    <predecessor href="#import.diva.diva.docker.postgresql"/>
-    <predecessor href="#import.diva.diva.docker.urnnbn"/>
-    <predecessor href="#import.diva.diva.metadata"/>
-  </setupTask>
   <setupTask xsi:type="setup:CompoundTask" name="Projects">
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-solr">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.docker.solr">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.solr.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.solr" location="${workspace.location}/diva-docker-solr" remoteURI="https://github.com/lsu-ub-uu/diva-docker-solr" pushURI="">
@@ -39,7 +24,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="diva-cora">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.cora">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.cora.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.cora" location="${workspace.location}/diva-cora" remoteURI="https://github.com/lsu-ub-uu/diva-cora">
@@ -58,7 +43,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="diva-client">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.client">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.client.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.client" location="${workspace.location}/diva-client" remoteURI="https://github.com/lsu-ub-uu/diva-client">
@@ -77,7 +62,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-divaclient">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.docker.divaclient">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.divaclient.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.divaclient" location="${workspace.location}/diva-docker-divaclient" remoteURI="https://github.com/lsu-ub-uu/diva-docker-divaclient">
@@ -96,7 +81,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-apache">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.docker.apache">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.apache.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.apache" location="${workspace.location}/diva-docker-apache" remoteURI="https://github.com/lsu-ub-uu/diva-docker-apache">
@@ -115,7 +100,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="diva-gatekeeper-war">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.gatekeeper.war">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.gatekeeper.war.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.gatekeeper.war" location="${workspace.location}/diva-gatekeeper-war" remoteURI="https://github.com/lsu-ub-uu/diva-gatekeeper-war">
@@ -134,7 +119,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="diva-cora-docker-fitnesse">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.cora.docker.fitnesse">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.cora.docker.fitnesse.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.cora.docker.fitnesse" location="${workspace.location}/diva-cora-docker-fitnesse" remoteURI="https://github.com/lsu-ub-uu/diva-cora-docker-fitnesse">
@@ -153,7 +138,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="diva-cora-fitnesse">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.cora.fitnesse">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.cora.fitnesse.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.cora.fitnesse" location="${workspace.location}/diva-cora-fitnesse" remoteURI="https://github.com/lsu-ub-uu/diva-cora-fitnesse">
@@ -172,7 +157,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-cora">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.docker.cora">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.cora.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.cora" location="${workspace.location}/diva-docker-cora" remoteURI="https://github.com/lsu-ub-uu/diva-docker-cora">
@@ -191,7 +176,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-gatekeeper">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.docker.gatekeeper">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.gatekeeper.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.gatekeeper" location="${workspace.location}/diva-docker-gatekeeper" remoteURI="https://github.com/lsu-ub-uu/diva-docker-gatekeeper">
@@ -210,7 +195,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-postgresql">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.docker.postgresql">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.postgresql.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.postgresql" location="${workspace.location}/diva-docker-postgresql" remoteURI="https://github.com/lsu-ub-uu/diva-docker-postgresql">
@@ -229,7 +214,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="diva-docker-urnnbn">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.docker.urnnbn">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.docker.urnnbn.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.docker.urnnbn" location="${workspace.location}/diva-docker-urnnbn" remoteURI="https://github.com/lsu-ub-uu/diva-docker-urnnbn">
@@ -248,7 +233,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="diva-metadata">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.diva.diva.metadata">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.diva.metadata.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.diva.metadata" location="${workspace.location}/diva-metadata" remoteURI="https://github.com/lsu-ub-uu/diva-metadata">
@@ -266,6 +251,8 @@
         <description>${scope.project.label}</description>
       </setupTask>
     </setupTask>
+  
+    <successor href="#commonBuild"/>
   </setupTask>
   <setupTask xsi:type="setup.workingsets:WorkingSetTask">
     <workingSet name="DiVA">
@@ -290,4 +277,10 @@
   <stream name="master" label="Master"/>
   <logicalProjectContainer xsi:type="setup:ProjectCatalog" href="index:/org.eclipse.setup#//@projectCatalogs[name='org.eclipse']"/>
   <description>DiVA repositories, including DiVA-specific Docker repositories. Select this setup together with the common settings macro reference.</description>
+
+  <setupTask xsi:type="setup:MacroTask"
+             id="commonBuild"
+             macro="CoraCommonBuild.setup#/">
+    <description>Run common Maven builds after all selected project imports.</description>
+  </setupTask>
 </setup:Project>

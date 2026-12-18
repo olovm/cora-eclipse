@@ -3,29 +3,9 @@
   <setupTask xsi:type="setup:MacroTask" id="common" macro="CoraCommon.setup#/">
     <description>Apply shared Eclipse settings from common.setup.</description>
   </setupTask>
-  <setupTask xsi:type="setup:MacroTask" id="build" macro="CoraBuild.setup#/">
-    <predecessor href="#import.coradocker.cora.docker.jsclient"/>
-    <predecessor href="#import.coradocker.cora.docker.apihelper"/>
-    <predecessor href="#import.coradocker.cora.docker.urnnbn"/>
-    <predecessor href="#import.coradocker.cora.docker.apache"/>
-    <predecessor href="#import.coradocker.cora.docker.console"/>
-    <predecessor href="#import.coradocker.cora.docker.gatekeeper"/>
-    <predecessor href="#import.coradocker.cora.docker.varnish"/>
-    <predecessor href="#import.coradocker.cora.docker.login"/>
-    <predecessor href="#import.coradocker.cora.docker.nfs"/>
-    <predecessor href="#import.coradocker.cora.docker.fedora"/>
-    <predecessor href="#import.coradocker.cora.docker.postgresql"/>
-    <predecessor href="#import.coradocker.cora.docker.binaryconverter"/>
-    <predecessor href="#import.coradocker.cora.docker.solr"/>
-    <predecessor href="#import.coradocker.cora.docker.rabbitmq"/>
-    <predecessor href="#import.coradocker.cora.docker.iipimageserver"/>
-    <predecessor href="#import.coradocker.cora.docker.idplogin"/>
-    <predecessor href="#import.coradocker.cora.docker.tomcat"/>
-    <predecessor href="#import.coradocker.cora.docker.java"/>
-  </setupTask>
   <setupTask xsi:type="setup:CompoundTask" name="Projects">
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-jsclient">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.jsclient">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.jsclient.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.jsclient" location="${workspace.location}/cora-docker-jsclient" remoteURI="https://github.com/lsu-ub-uu/cora-docker-jsclient">
@@ -44,7 +24,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-api-helper">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.apihelper">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.apihelper.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.apihelper" location="${workspace.location}/cora-docker-api-helper" remoteURI="https://github.com/lsu-ub-uu/cora-docker-api-helper">
@@ -63,7 +43,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-urnnbn">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.urnnbn">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.urnnbn.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.urnnbn" location="${workspace.location}/cora-docker-urnnbn" remoteURI="https://github.com/lsu-ub-uu/cora-docker-urnnbn">
@@ -82,7 +62,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-apache">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.apache">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.apache.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.apache" location="${workspace.location}/cora-docker-apache" remoteURI="https://github.com/lsu-ub-uu/cora-docker-apache">
@@ -101,7 +81,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-console">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.console">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.console.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.console" location="${workspace.location}/cora-docker-console" remoteURI="https://github.com/lsu-ub-uu/cora-docker-console">
@@ -120,7 +100,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-gatekeeper">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.gatekeeper">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.gatekeeper.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.gatekeeper" location="${workspace.location}/cora-docker-gatekeeper" remoteURI="https://github.com/lsu-ub-uu/cora-docker-gatekeeper">
@@ -139,7 +119,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-varnish">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.varnish">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.varnish.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.varnish" location="${workspace.location}/cora-docker-varnish" remoteURI="https://github.com/lsu-ub-uu/cora-docker-varnish">
@@ -158,7 +138,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-login">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.login">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.login.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.login" location="${workspace.location}/cora-docker-login" remoteURI="https://github.com/lsu-ub-uu/cora-docker-login">
@@ -177,7 +157,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-nfs">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.nfs">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.nfs.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.nfs" location="${workspace.location}/cora-docker-nfs" remoteURI="https://github.com/lsu-ub-uu/cora-docker-nfs" pushURI="">
@@ -196,7 +176,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-fedora">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.fedora">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.fedora.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.fedora" location="${workspace.location}/cora-docker-fedora" remoteURI="https://github.com/lsu-ub-uu/cora-docker-fedora" pushURI="">
@@ -215,7 +195,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-postgresql">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.postgresql">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.postgresql.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.postgresql" location="${workspace.location}/cora-docker-postgresql" remoteURI="https://github.com/lsu-ub-uu/cora-docker-postgresql" pushURI="">
@@ -234,7 +214,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-binaryconverter">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.binaryconverter">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.binaryconverter.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.binaryconverter" location="${workspace.location}/cora-docker-binaryconverter" remoteURI="https://github.com/lsu-ub-uu/cora-docker-binaryconverter" pushURI="">
@@ -253,7 +233,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-solr">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.solr">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.solr.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.solr" location="${workspace.location}/cora-docker-solr" remoteURI="https://github.com/lsu-ub-uu/cora-docker-solr" pushURI="">
@@ -272,7 +252,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-rabbitmq">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.rabbitmq">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.rabbitmq.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.rabbitmq" location="${workspace.location}/cora-docker-rabbitmq" remoteURI="https://github.com/lsu-ub-uu/cora-docker-rabbitmq" pushURI="">
@@ -291,7 +271,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-iipimageserver">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.iipimageserver">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.iipimageserver.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.iipimageserver" location="${workspace.location}/cora-docker-iipimageserver" remoteURI="https://github.com/lsu-ub-uu/cora-docker-iipimageserver" pushURI="">
@@ -310,7 +290,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-idplogin">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.idplogin">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.idplogin.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.idplogin" location="${workspace.location}/cora-docker-idplogin" remoteURI="https://github.com/lsu-ub-uu/cora-docker-idplogin">
@@ -329,7 +309,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-tomcat">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.tomcat">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.tomcat.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.tomcat" location="${workspace.location}/cora-docker-tomcat" remoteURI="https://github.com/lsu-ub-uu/cora-docker-tomcat" pushURI="">
@@ -348,7 +328,7 @@
       </setupTask>
     </setupTask>
     <setupTask xsi:type="setup:CompoundTask" name="cora-docker-java">
-      <setupTask xsi:type="maven:MavenImportTask" id="import.coradocker.cora.docker.java">
+      <setupTask xsi:type="maven:MavenImportTask">
         <sourceLocator rootFolder="${git.clone.cora.docker.java.location}" locateNestedProjects="true"/>
       </setupTask>
       <setupTask xsi:type="git:GitCloneTask" id="git.clone.cora.docker.java" location="${workspace.location}/cora-docker-java" remoteURI="https://github.com/lsu-ub-uu/cora-docker-java" pushURI="">
@@ -366,6 +346,8 @@
         <description>${scope.project.label}</description>
       </setupTask>
     </setupTask>
+  
+    <successor href="#commonBuild"/>
   </setupTask>
   <setupTask xsi:type="setup.workingsets:WorkingSetTask">
     <workingSet name="cora-docker" id="">
@@ -376,4 +358,10 @@
   <stream name="master" label="Master"/>
   <logicalProjectContainer xsi:type="setup:ProjectCatalog" href="index:/org.eclipse.setup#//@projectCatalogs[name='org.eclipse']"/>
   <description>Shared Cora Docker repositories. Select this setup together with the common settings macro reference.</description>
+
+  <setupTask xsi:type="setup:MacroTask"
+             id="commonBuild"
+             macro="CoraCommonBuild.setup#/">
+    <description>Run common Maven builds after all selected project imports.</description>
+  </setupTask>
 </setup:Project>
